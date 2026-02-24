@@ -1,0 +1,286 @@
+<view class="assets-container">
+  <!-- 资产概览 -->
+  <view class="assets-overview">
+    <view class="asset-card">
+      <view class="asset-icon points">
+        <image src="/images/asset-points.png"></image>
+      </view>
+      <view class="asset-info">
+        <text class="asset-value">{{points}}</text>
+        <text class="asset-label">积分</text>
+      </view>
+      <button class="asset-action" bindtap="goToPointsDetail">查看明细</button>
+    </view>
+    
+    <view class="asset-card">
+      <view class="asset-icon coupons">
+        <image src="/images/asset-coupon.png"></image>
+      </view>
+      <view class="asset-info">
+        <text class="asset-value">{{couponsCount}}</text>
+        <text class="asset-label">优惠券</text>
+      </view>
+      <button class="asset-action" bindtap="goToCoupons">立即使用</button>
+    </view>
+  </view>
+
+  <!-- 资产选项卡 -->
+  <view class="asset-tabs">
+    <view 
+      class="asset-tab {{activeTab === 'points' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="points"
+    >
+      <text>积分</text>
+    </view>
+    <view 
+      class="asset-tab {{activeTab === 'coupons' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="coupons"
+    >
+      <text>优惠券</text>
+    </view>
+    <view 
+      class="asset-tab {{activeTab === 'favorites' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="favorites"
+    >
+      <text>收藏</text>
+    </view>
+    <view 
+      class="asset-tab {{activeTab === 'activities' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="activities"
+    >
+      <text>活动</text>
+    </view>
+  </view>
+
+  <!-- 积分记录 -->
+  <view class="asset-content" wx:if="{{activeTab === 'points'}}">
+    <view class="points-rules">
+      <view class="rule-item">
+        <text class="rule-title">积分获取规则</text>
+        <text class="rule-desc">1. 消费1元 = 1积分</text>
+        <text class="rule-desc">2. 每日签到 = 10积分</text>
+        <text class="rule-desc">3. 评价订单 = 20积分</text>
+        <text class="rule-desc">4. 邀请好友 = 100积分/人</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-title">积分使用规则</text>
+        <text class="rule-desc">100积分 = 1元抵扣</text>
+        <text class="rule-desc">积分可用于预约抵扣</text>
+      </view>
+    </view>
+    
+    <view class="points-records">
+      <view class="record-header">
+        <text>积分记录</text>
+      </view>
+      <view class="record-list">
+        <view class="record-item" wx:for="{{pointsRecords}}" wx:key="id">
+          <view class="record-info">
+            <text class="record-title">{{item.title}}</text>
+            <text class="record-time">{{item.time}}</text>
+          </view>
+          <text class="record-points {{item.type}}">{{item.type === 'add' ? '+' : '-'}}{{item.points}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优惠券 -->
+  <view class="asset-content" wx:elif="{{activeTab === 'coupons'}}">
+    <view class="coupon-tabs">
+      <view 
+        class="coupon-tab {{couponActiveTab === 'usable' ? 'active' : ''}}" 
+        bindtap="switchCouponTab" 
+        data-tab="usable"
+      >
+        <text>可用 ({{usableCoupons.length}})</text>
+      </view>
+      <view 
+        class="coupon-tab {{couponActiveTab === 'used' ? 'active' : ''}}" 
+        bindtap="switchCouponTab" 
+        data-tab="used"
+      >
+        <text>已使用 ({{usedCoupons.length}})</text>
+      </view>
+      <view 
+        class="coupon-tab {{couponActiveTab === 'expired' ? 'active' : ''}}" 
+        bindtap="switchCouponTab" 
+        data-tab="expired"
+      >
+        <text>已过期 ({{expiredCoupons.length}})</text>
+      </view>
+    </view>
+    
+    <view class="coupon-list">
+      <view class="empty-coupon" wx:if="{{currentCoupons.length === 0}}">
+        <image src="/images/empty-coupon.png"></image>
+        <text>暂无优惠券</text>
+      </view>
+      
+      <view class="coupon-item" wx:for="{{currentCoupons}}" wx:key="id">
+        <view class="coupon-left">
+          <text class="coupon-value">{{item.value}}</text>
+          <text class="coupon-type">{{item.type}}</text>
+        </view>
+        <view class="coupon-right">
+          <text class="coupon-title">{{item.title}}</text>
+          <text class="coupon-condition">满{{item.condition}}元可用</text>
+          <text class="coupon-time">有效期至 {{item.expireTime}}</text>
+        </view>
+        <button 
+          class="coupon-use" 
+          wx:if="{{couponActiveTab === 'usable'}}" 
+          bindtap="useCoupon" 
+          data-id="{{item.id}}"
+        >
+          立即使用
+        </button>
+        <text class="coupon-status" wx:else>
+          {{couponActiveTab === 'used' ? '已使用' : '已过期'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收藏 -->
+  <view class="asset-content" wx:elif="{{activeTab === 'favorites'}}">
+    <view class="favorite-list">
+      <view class="empty-favorite" wx:if="{{favorites.length === 0}}">
+        <image src="/images/empty-favorite.png"></image>
+        <text>暂无收藏</text>
+        <text class="empty-tip">快去发现你喜欢的球场吧</text>
+        <button class="empty-btn" bindtap="goToDiscover">去发现</button>
+      </view>
+      
+      <view class="favorite-item" wx:for="{{favorites}}" wx:key="id">
+        <image class="favorite-image" src="{{item.image}}"></image>
+        <view class="favorite-info">
+          <text class="favorite-name">{{item.name}}</text>
+          <text class="favorite-type">{{item.type}} · {{item.size}}</text>
+          <text class="favorite-price">¥{{item.price}}/小时</text>
+          <text class="favorite-distance">{{item.distance}}km</text>
+        </view>
+        <view class="favorite-actions">
+          <button class="favorite-book" bindtap="bookCourt" data-id="{{item.id}}">立即预约</button>
+          <image 
+            class="favorite-icon" 
+            src="/images/favorite-active.png" 
+            bindtap="removeFavorite" 
+            data-id="{{item.id}}"
+          ></image>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活动 -->
+  <view class="asset-content" wx:else>
+    <view class="activity-list">
+      <view class="empty-activity" wx:if="{{activities.length === 0}}">
+        <image src="/images/empty-activity.png"></image>
+        <text>暂无活动</text>
+        <text class="empty-tip">关注我们获取最新活动信息</text>
+      </view>
+      
+      <view class="activity-item" wx:for="{{activities}}" wx:key="id">
+        <image class="activity-image" src="{{item.image}}"></image>
+        <view class="activity-info">
+          <text class="activity-title">{{item.title}}</text>
+          <text class="activity-time">{{item.time}}</text>
+          <text class="activity-desc">{{item.desc}}</text>
+        </view>
+        <button 
+          class="activity-btn {{item.status}}" 
+          bindtap="viewActivity" 
+          data-id="{{item.id}}"
+        >
+          {{item.status === 'ongoing' ? '立即参与' : '已结束'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>
+<!-- 在原有基础上，改进点击事件和添加详情页面 -->
+
+<!-- 修改资产概览部分，添加更多点击事件 -->
+<view class="assets-overview">
+  <view class="asset-card" bindtap="goToPointsDetail">
+    <view class="asset-icon points">
+      <image src="/images/asset-points.png"></image>
+    </view>
+    <view class="asset-info">
+      <text class="asset-value">{{points}}</text>
+      <text class="asset-label">积分</text>
+    </view>
+    <button class="asset-action" bindtap="goToPointsDetail" catchtap="stopPropagation">查看明细</button>
+  </view>
+  
+  <view class="asset-card" bindtap="goToCouponList">
+    <view class="asset-icon coupons">
+      <image src="/images/asset-coupon.png"></image>
+    </view>
+    <view class="asset-info">
+      <text class="asset-value">{{couponsCount}}</text>
+      <text class="asset-label">优惠券</text>
+    </view>
+    <button class="asset-action" bindtap="goToCouponList" catchtap="stopPropagation">立即使用</button>
+  </view>
+</view>
+
+<!-- 修改积分规则部分为可点击展开 -->
+<view class="points-rules">
+  <view class="rule-item" wx:for="{{pointsRules}}" wx:key="index">
+    <view class="rule-header" bindtap="toggleRule" data-index="{{index}}">
+      <text class="rule-title">{{item.title}}</text>
+      <text class="rule-toggle">{{item.expanded ? '收起' : '展开'}}</text>
+    </view>
+    <view class="rule-content" wx:if="{{item.expanded}}">
+      <text class="rule-desc" wx:for="{{item.rules}}" wx:key="index">{{index + 1}}. {{item}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 添加积分兑换功能 -->
+<view class="points-exchange" wx:if="{{activeTab === 'points'}}">
+  <view class="exchange-title">积分兑换</view>
+  <view class="exchange-list">
+    <view class="exchange-item" wx:for="{{exchangeItems}}" wx:key="id" bindtap="exchangePoints" data-id="{{item.id}}">
+      <image class="exchange-image" src="{{item.image}}"></image>
+      <view class="exchange-info">
+        <text class="exchange-name">{{item.name}}</text>
+        <text class="exchange-points">{{item.points}}积分</text>
+      </view>
+      <button class="exchange-btn">立即兑换</button>
+    </view>
+  </view>
+</view>
+
+<!-- 优惠券详情弹窗 -->
+<view class="coupon-detail-modal" wx:if="{{showCouponDetail}}">
+  <view class="modal-mask" bindtap="closeCouponDetail"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">优惠券详情</text>
+      <text class="modal-close" bindtap="closeCouponDetail">×</text>
+    </view>
+    <view class="modal-body">
+      <view class="detail-coupon">
+        <view class="detail-left">
+          <text class="detail-value">{{currentCoupon.value}}</text>
+          <text class="detail-type">{{currentCoupon.type}}</text>
+        </view>
+        <view class="detail-right">
+          <text class="detail-title">{{currentCoupon.title}}</text>
+          <text class="detail-condition">使用条件：满{{currentCoupon.condition}}元可用</text>
+          <text class="detail-time">有效期：{{currentCoupon.expireTime}}</text>
+          <text class="detail-desc">适用范围：{{currentCoupon.scope}}</text>
+        </view>
+      </view>
+      <button class="detail-use-btn" bindtap="useCouponNow">立即使用</button>
+    </view>
+  </view>
+</view>

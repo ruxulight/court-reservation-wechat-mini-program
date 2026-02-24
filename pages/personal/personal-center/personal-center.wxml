@@ -1,0 +1,127 @@
+<view class="personal-container">
+  <!-- 用户信息头部 -->
+  <view class="user-header" wx:if="{{isLogin}}">
+    <view class="user-info">
+      <image class="user-avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}"></image>
+      <view class="user-detail">
+        <text class="user-name">{{userInfo.nickname || '微信用户'}}</text>
+        <text class="user-signature">{{userInfo.signature || '这个人很懒，什么都没写~'}}</text>
+        <text class="user-level">会员等级: {{userInfo.level || '普通会员'}}</text>
+      </view>
+    </view>
+    <view class="user-stats">
+      <view class="stat-item">
+        <text class="stat-value">{{assetInfo.points || 0}}</text>
+        <text class="stat-label">积分</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{orderStats.unpaid || 0}}</text>
+        <text class="stat-label">待付款</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{orderStats.pending || 0}}</text>
+        <text class="stat-label">待使用</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未登录状态 -->
+  <view class="login-prompt" wx:else>
+    <image class="login-icon" src="/images/login-icon.png"></image>
+    <text class="login-tip">登录后享受更多服务</text>
+    <button class="login-btn" bindtap="goToLogin">立即登录</button>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="section-title">
+      <text class="title-text">我的订单</text>
+      <text class="view-all" bindtap="goToOrders">查看全部 ></text>
+    </view>
+    <view class="order-menu">
+      <view class="menu-item" bindtap="goToOrders" data-type="all">
+        <image class="menu-icon" src="/images/order-all.png"></image>
+        <text class="menu-text">全部订单</text>
+        <text class="badge" wx:if="{{orderStats.total > 0}}">{{orderStats.total}}</text>
+      </view>
+      <view class="menu-item" bindtap="goToOrders" data-type="unpaid">
+        <image class="menu-icon" src="/images/order-unpaid.png"></image>
+        <text class="menu-text">待付款</text>
+        <text class="badge" wx:if="{{orderStats.unpaid > 0}}">{{orderStats.unpaid}}</text>
+      </view>
+      <view class="menu-item" bindtap="goToOrders" data-type="pending">
+        <image class="menu-icon" src="/images/order-pending.png"></image>
+        <text class="menu-text">待使用</text>
+        <text class="badge" wx:if="{{orderStats.pending > 0}}">{{orderStats.pending}}</text>
+      </view>
+      <view class="menu-item" bindtap="goToOrders" data-type="evaluate">
+        <image class="menu-icon" src="/images/order-evaluate.png"></image>
+        <text class="menu-text">待评价</text>
+        <text class="badge" wx:if="{{orderStats.evaluate > 0}}">{{orderStats.evaluate}}</text>
+      </view>
+      <view class="menu-item" bindtap="goToOrders" data-type="refund">
+        <text class="menu-icon">💸</text>
+        <text class="menu-text">退款/售后</text>
+        <text class="badge" wx:if="{{orderStats.refund > 0}}">{{orderStats.refund}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的资产 -->
+  <view class="menu-section">
+    <view class="section-title">
+      <text class="title-text">我的资产</text>
+    </view>
+    <view class="asset-menu">
+      <view class="menu-item" bindtap="goToAssets" data-type="points">
+        <image class="menu-icon" src="/images/asset-points.png"></image>
+        <text class="menu-text">积分</text>
+        <text class="asset-value">{{assetInfo.points || 0}}</text>
+      </view>
+      <view class="menu-item" bindtap="goToAssets" data-type="coupons">
+        <image class="menu-icon" src="/images/asset-coupon.png"></image>
+        <text class="menu-text">优惠券</text>
+        <text class="asset-value">{{assetInfo.coupons || 0}}张</text>
+      </view>
+      <view class="menu-item" bindtap="goToAssets" data-type="favorites">
+        <image class="menu-icon" src="/images/asset-favorite.png"></image>
+        <text class="menu-text">收藏</text>
+        <text class="asset-value">{{assetInfo.favorites || 0}}个</text>
+      </view>
+      <view class="menu-item" bindtap="goToAssets" data-type="activities">
+        <image class="menu-icon" src="/images/asset-activity.png"></image>
+        <text class="menu-text">活动</text>
+        <text class="asset-value">{{assetInfo.activities || 0}}个</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置与服务 -->
+  <view class="menu-section">
+    <view class="section-title">
+      <text class="title-text">设置与服务</text>
+    </view>
+    <view class="settings-menu">
+      <view class="menu-item" bindtap="goToSettings">
+        <image class="menu-icon" src="/images/setting-personal.png"></image>
+        <text class="menu-text">个人信息设置</text>
+        <image class="arrow" src="/images/arrow-right.png"></image>
+      </view>
+      <view class="menu-item" bindtap="contactService">
+        <image class="menu-icon" src="/images/setting-service.png"></image>
+        <text class="menu-text">联系客服</text>
+        <image class="arrow" src="/images/arrow-right.png"></image>
+      </view>
+      <view class="menu-item" bindtap="aboutUs">
+        <image class="menu-icon" src="/images/setting-about.png"></image>
+        <text class="menu-text">关于我们</text>
+        <image class="arrow" src="/images/arrow-right.png"></image>
+      </view>
+      <view class="menu-item" bindtap="logout" wx:if="{{isLogin}}">
+        <image class="menu-icon" src="/images/setting-logout.png"></image>
+        <text class="menu-text logout-text">退出登录</text>
+        <image class="arrow" src="/images/arrow-right.png"></image>
+      </view>
+    </view>
+  </view>
+</view>

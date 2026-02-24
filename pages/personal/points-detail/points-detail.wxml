@@ -1,0 +1,64 @@
+<view class="points-detail-container">
+  <view class="points-header">
+    <text class="total-points">{{totalPoints}}</text>
+    <text class="points-label">当前积分</text>
+  </view>
+  
+  <view class="points-stats">
+    <view class="stat-item">
+      <text class="stat-value">{{usablePoints}}</text>
+      <text class="stat-label">可用积分</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{frozenPoints}}</text>
+      <text class="stat-label">冻结积分</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{expiringPoints}}</text>
+      <text class="stat-label">即将过期</text>
+    </view>
+  </view>
+  
+  <view class="filter-tabs">
+    <view 
+      class="filter-tab {{filterType === 'all' ? 'active' : ''}}" 
+      bindtap="changeFilter" 
+      data-type="all"
+    >
+      <text>全部</text>
+    </view>
+    <view 
+      class="filter-tab {{filterType === 'income' ? 'active' : ''}}" 
+      bindtap="changeFilter" 
+      data-type="income"
+    >
+      <text>收入</text>
+    </view>
+    <view 
+      class="filter-tab {{filterType === 'expense' ? 'active' : ''}}" 
+      bindtap="changeFilter" 
+      data-type="expense"
+    >
+      <text>支出</text>
+    </view>
+  </view>
+  
+  <scroll-view class="records-list" scroll-y>
+    <view class="record-item" wx:for="{{filteredRecords}}" wx:key="id">
+      <view class="record-icon">
+        <image src="{{item.icon}}"></image>
+      </view>
+      <view class="record-info">
+        <text class="record-title">{{item.title}}</text>
+        <text class="record-desc">{{item.desc}}</text>
+        <text class="record-time">{{item.time}}</text>
+      </view>
+      <text class="record-points {{item.type}}">{{item.type === 'income' ? '+' : '-'}}{{item.points}}</text>
+    </view>
+    
+    <view class="empty-records" wx:if="{{filteredRecords.length === 0}}">
+      <image src="/images/empty-record.png"></image>
+      <text>暂无记录</text>
+    </view>
+  </scroll-view>
+</view>

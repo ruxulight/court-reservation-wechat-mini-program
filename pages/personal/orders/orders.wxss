@@ -1,0 +1,218 @@
+.orders-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* 订单选项卡 */
+.order-tabs {
+  background-color: white;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.tab-scroll {
+  white-space: nowrap;
+  width: 100%;
+}
+
+.tab-list {
+  display: inline-flex;
+}
+
+.tab-item {
+  display: inline-block;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+  height: 60rpx;
+  line-height: 60rpx;
+}
+
+.tab-item.active {
+  color: #1a9df8;
+  font-weight: bold;
+}
+
+.tab-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background-color: #1a9df8;
+  border-radius: 2rpx;
+}
+
+/* 订单列表 */
+.order-list {
+  height: calc(100vh - 120rpx);
+}
+
+.empty-order {
+  text-align: center;
+  padding-top: 200rpx;
+}
+
+.empty-icon {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  display: block;
+  font-size: 32rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+}
+
+.empty-tip {
+  display: block;
+  font-size: 26rpx;
+  color: #ccc;
+  margin-bottom: 40rpx;
+}
+
+.empty-btn {
+  background-color: #1a9df8;
+  color: white;
+  width: 200rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}
+
+/* 订单项 */
+.order-item {
+  background-color: white;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 25rpx 30rpx;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.order-number {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.order-status {
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.order-status.unpaid {
+  color: #ff6600;
+}
+
+.order-status.pending {
+  color: #1a9df8;
+}
+
+.order-status.evaluate {
+  color: #ff9900;
+}
+
+.order-status.refund {
+  color: #ff4444;
+}
+
+.order-status.completed {
+  color: #00aa00;
+}
+
+.order-status.cancelled {
+  color: #999;
+}
+
+.order-content {
+  padding: 30rpx;
+}
+
+.court-info {
+  display: flex;
+  margin-bottom: 30rpx;
+}
+
+.court-image {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 12rpx;
+  margin-right: 30rpx;
+}
+
+.court-detail {
+  flex: 1;
+}
+
+.court-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.court-type, .order-time, .order-duration {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.order-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20rpx;
+  border-top: 2rpx dashed #f0f0f0;
+}
+
+.price-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.price-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ff6600;
+}
+
+.order-footer {
+  padding: 0 30rpx 30rpx;
+}
+
+.order-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  margin-left: 20rpx;
+  font-size: 24rpx;
+  border-radius: 30rpx;
+  padding: 10rpx 30rpx;
+  min-width: 0;
+}
+
+.action-btn.primary {
+  background-color: #1a9df8;
+  color: white;
+}
+
+.action-btn.secondary {
+  background-color: white;
+  color: #666;
+  border: 2rpx solid #ddd;
+}

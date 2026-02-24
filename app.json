@@ -1,0 +1,34 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/personal/personal-center/personal-center",
+    "pages/personal/login/login",
+    "pages/personal/orders/orders",
+    "pages/personal/assets/assets",
+    "pages/personal/settings/settings",
+    "pages/personal/points-detail/points-detail"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#1a9df8",
+    "navigationBarTitleText": "球场地预约",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#1a9df8",
+    "backgroundColor": "#fff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/personal/personal-center/personal-center",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

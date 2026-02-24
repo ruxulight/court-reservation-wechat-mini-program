@@ -1,0 +1,126 @@
+<view class="login-container">
+  <view class="login-header">
+    <image class="logo" src="/images/logo.png"></image>
+    <text class="app-name">球场地预约系统</text>
+  </view>
+  
+  <view class="login-form" wx:if="{{!isRegister}}">
+    <view class="form-title">账号登录</view>
+    
+    <view class="input-group">
+      <view class="input-item">
+        <image class="input-icon" src="/images/icon-phone.png"></image>
+        <input 
+          class="input" 
+          type="number" 
+          placeholder="请输入手机号" 
+          maxlength="11"
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+        />
+      </view>
+      
+      <view class="input-item">
+        <image class="input-icon" src="/images/icon-password.png"></image>
+        <input 
+          class="input" 
+          password 
+          placeholder="请输入密码" 
+          value="{{password}}"
+          bindinput="onPasswordInput"
+        />
+        <text class="forgot-password" bindtap="goToForgetPassword">忘记密码</text>
+      </view>
+    </view>
+    
+    <button class="login-btn" bindtap="handleLogin">登录</button>
+    
+    <view class="login-options">
+      <text class="option-text">其他登录方式</text>
+      <view class="option-icons">
+        <button class="option-btn" open-type="getPhoneNumber" bindgetphonenumber="onGetPhoneNumber">
+          <image class="option-icon" src="/images/icon-wechat.png"></image>
+        </button>
+      </view>
+    </view>
+    
+    <view class="register-tip">
+      <text>还没有账号？</text>
+      <text class="register-link" bindtap="switchToRegister">立即注册</text>
+    </view>
+  </view>
+  
+  <view class="register-form" wx:else>
+    <view class="form-title">用户注册</view>
+    
+    <view class="input-group">
+      <view class="input-item">
+        <image class="input-icon" src="/images/icon-phone.png"></image>
+        <input 
+          class="input" 
+          type="number" 
+          placeholder="请输入手机号" 
+          maxlength="11"
+          value="{{registerPhone}}"
+          bindinput="onRegisterPhoneInput"
+        />
+      </view>
+      
+      <view class="input-item">
+        <image class="input-icon" src="/images/icon-code.png"></image>
+        <input 
+          class="input" 
+          type="number" 
+          placeholder="请输入验证码" 
+          maxlength="6"
+          value="{{code}}"
+          bindinput="onCodeInput"
+        />
+        <button 
+          class="get-code-btn" 
+          bindtap="getCode" 
+          disabled="{{codeDisabled}}"
+        >
+          {{codeText}}
+        </button>
+      </view>
+      
+      <view class="input-item">
+        <image class="input-icon" src="/images/icon-password.png"></image>
+        <input 
+          class="input" 
+          password 
+          placeholder="请设置密码（6-20位）" 
+          value="{{registerPassword}}"
+          bindinput="onRegisterPasswordInput"
+        />
+      </view>
+      
+      <view class="input-item">
+        <image class="input-icon" src="/images/icon-password.png"></image>
+        <input 
+          class="input" 
+          password 
+          placeholder="请确认密码" 
+          value="{{confirmPassword}}"
+          bindinput="onConfirmPasswordInput"
+        />
+      </view>
+    </view>
+    
+    <view class="agreement">
+      <checkbox checked="{{agreed}}" bindtap="toggleAgreement"></checkbox>
+      <text>我已阅读并同意</text>
+      <text class="agreement-link" bindtap="viewAgreement">《用户协议》</text>
+      <text>和</text>
+      <text class="agreement-link" bindtap="viewPrivacy">《隐私政策》</text>
+    </view>
+    
+    <button class="register-btn" bindtap="handleRegister">注册</button>
+    
+    <view class="back-login">
+      <text>已有账号？</text>
+      <text class="back-link" bindtap="switchToLogin">返回登录</text>
+    </view>
+  </view>
+</view>

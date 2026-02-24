@@ -1,0 +1,146 @@
+<view class="orders-container">
+  <!-- 订单状态选项卡 -->
+  <view class="order-tabs">
+    <scroll-view class="tab-scroll" scroll-x>
+      <view class="tab-list">
+        <view 
+          class="tab-item {{activeTab === 'all' ? 'active' : ''}}" 
+          bindtap="switchTab" 
+          data-tab="all"
+        >
+          <text>全部</text>
+          <view class="tab-line" wx:if="{{activeTab === 'all'}}"></view>
+        </view>
+        <view 
+          class="tab-item {{activeTab === 'unpaid' ? 'active' : ''}}" 
+          bindtap="switchTab" 
+          data-tab="unpaid"
+        >
+          <text>待付款</text>
+          <view class="tab-line" wx:if="{{activeTab === 'unpaid'}}"></view>
+        </view>
+        <view 
+          class="tab-item {{activeTab === 'pending' ? 'active' : ''}}" 
+          bindtap="switchTab" 
+          data-tab="pending"
+        >
+          <text>待使用</text>
+          <view class="tab-line" wx:if="{{activeTab === 'pending'}}"></view>
+        </view>
+        <view 
+          class="tab-item {{activeTab === 'evaluate' ? 'active' : ''}}" 
+          bindtap="switchTab" 
+          data-tab="evaluate"
+        >
+          <text>待评价</text>
+          <view class="tab-line" wx:if="{{activeTab === 'evaluate'}}"></view>
+        </view>
+        <view 
+          class="tab-item {{activeTab === 'refund' ? 'active' : ''}}" 
+          bindtap="switchTab" 
+          data-tab="refund"
+        >
+          <text>退款/售后</text>
+          <view class="tab-line" wx:if="{{activeTab === 'refund'}}"></view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 订单列表 -->
+  <scroll-view class="order-list" scroll-y>
+    <view wx:if="{{orderList.length === 0}}" class="empty-order">
+      <image class="empty-icon" src="/images/empty-order.png"></image>
+      <text class="empty-text">暂无订单</text>
+      <text class="empty-tip">快去预约心仪的球场吧</text>
+      <button class="empty-btn" bindtap="goToBook">立即预约</button>
+    </view>
+
+    <view wx:else>
+      <view class="order-item" wx:for="{{orderList}}" wx:key="id">
+        <view class="order-header">
+          <text class="order-number">订单号: {{item.orderNo}}</text>
+          <text class="order-status {{item.status}}">{{item.statusText}}</text>
+        </view>
+        
+        <view class="order-content" bindtap="viewOrderDetail" data-id="{{item.id}}">
+          <view class="court-info">
+            <image class="court-image" src="{{item.courtImage}}"></image>
+            <view class="court-detail">
+              <text class="court-name">{{item.courtName}}</text>
+              <text class="court-type">{{item.courtType}} · {{item.courtSize}}</text>
+              <text class="order-time">{{item.date}} {{item.time}}</text>
+              <text class="order-duration">时长: {{item.duration}}小时</text>
+            </view>
+          </view>
+          
+          <view class="order-price">
+            <text class="price-label">订单金额</text>
+            <text class="price-value">¥{{item.price}}</text>
+          </view>
+        </view>
+        
+        <view class="order-footer">
+          <view class="order-actions">
+            <button 
+              class="action-btn secondary" 
+              wx:if="{{item.status === 'unpaid'}}" 
+              bindtap="cancelOrder" 
+              data-id="{{item.id}}"
+            >
+              取消订单
+            </button>
+            <button 
+              class="action-btn primary" 
+              wx:if="{{item.status === 'unpaid'}}" 
+              bindtap="goToPay" 
+              data-id="{{item.id}}"
+            >
+              立即支付
+            </button>
+            <button 
+              class="action-btn primary" 
+              wx:if="{{item.status === 'pending'}}" 
+              bindtap="viewCode" 
+              data-id="{{item.id}}"
+            >
+              查看核销码
+            </button>
+            <button 
+              class="action-btn primary" 
+              wx:if="{{item.status === 'evaluate'}}" 
+              bindtap="goToEvaluate" 
+              data-id="{{item.id}}"
+            >
+              去评价
+            </button>
+            <button 
+              class="action-btn secondary" 
+              wx:if="{{item.status === 'refund'}}" 
+              bindtap="viewRefundDetail" 
+              data-id="{{item.id}}"
+            >
+              退款详情
+            </button>
+            <button 
+              class="action-btn secondary" 
+              wx:if="{{item.status === 'completed' || item.status === 'cancelled'}}" 
+              bindtap="deleteOrder" 
+              data-id="{{item.id}}"
+            >
+              删除订单
+            </button>
+            <button 
+              class="action-btn secondary" 
+              wx:if="{{item.status === 'completed' || item.status === 'cancelled'}}" 
+              bindtap="rebook" 
+              data-id="{{item.id}}"
+            >
+              再次预约
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

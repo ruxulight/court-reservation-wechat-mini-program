@@ -1,0 +1,376 @@
+<view class="settings-container">
+  <!-- 个人信息 -->
+  <view class="settings-section">
+    <view class="section-title">个人信息</view>
+    <view class="settings-list">
+      <view class="setting-item" bindtap="changeAvatar">
+        <text class="item-label">头像</text>
+        <view class="item-right">
+          <image class="user-avatar" src="{{userInfo.avatar}}"></image>
+          <image class="arrow" src="/images/arrow-right.png"></image>
+        </view>
+      </view>
+      
+      <view class="setting-item" bindtap="changeNickname">
+        <text class="item-label">昵称</text>
+        <view class="item-right">
+          <text class="item-value">{{userInfo.nickname}}</text>
+          <image class="arrow" src="/images/arrow-right.png"></image>
+        </view>
+      </view>
+      
+      <view class="setting-item" bindtap="changeSignature">
+        <text class="item-label">个性签名</text>
+        <view class="item-right">
+          <text class="item-value">{{userInfo.signature}}</text>
+          <image class="arrow" src="/images/arrow-right.png"></image>
+        </view>
+      </view>
+      
+      <view class="setting-item" bindtap="changePhone">
+        <text class="item-label">手机号</text>
+        <view class="item-right">
+          <text class="item-value">{{userInfo.phone}}</text>
+          <image class="arrow" src="/images/arrow-right.png"></image>
+        </view>
+      </view>
+      
+      <view class="setting-item" bindtap="changeGender">
+        <text class="item-label">性别</text>
+        <view class="item-right">
+          <text class="item-value">{{genderOptions[gender]}}</text>
+          <image class="arrow" src="/images/arrow-right.png"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 账号安全 -->
+  <view class="settings-section">
+    <view class="section-title">账号安全</view>
+    <view class="settings-list">
+      <view class="setting-item" bindtap="changePassword">
+        <text class="item-label">修改密码</text>
+        <image class="arrow" src="/images/arrow-right.png"></image>
+      </view>
+      
+      <view class="setting-item" bindtap="realNameAuth">
+        <text class="item-label">实名认证</text>
+        <view class="item-right">
+          <text class="item-status {{realNameStatus}}">{{realNameStatus === 'verified' ? '已认证' : '未认证'}}</text>
+          <image class="arrow" src="/images/arrow-right.png"></image>
+        </view>
+      </view>
+      
+      <view class="setting-item" bindtap="accountSecurity">
+        <text class="item-label">账号安全中心</text>
+        <view class="item-right">
+          <text class="item-status security-level">{{securityLevel}}</text>
+          <image class="arrow" src="/images/arrow-right.png"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 通用设置 -->
+  <view class="settings-section">
+    <view class="section-title">通用设置</view>
+    <view class="settings-list">
+      <view class="setting-item" bindtap="aboutUs">
+        <text class="item-label">关于我们</text>
+        <image class="arrow" src="/images/arrow-right.png"></image>
+      </view>
+      
+      <view class="setting-item" bindtap="contactService">
+        <text class="item-label">联系客服</text>
+        <view class="item-right">
+          <text class="item-value">400-123-4567</text>
+          <image class="arrow" src="/images/arrow-right.png"></image>
+        </view>
+      </view>
+      
+      <view class="setting-item">
+        <text class="item-label">消息推送</text>
+        <switch checked="{{notificationEnabled}}" bindchange="toggleNotification" />
+      </view>
+      
+      <view class="setting-item">
+        <text class="item-label">夜间模式</text>
+        <switch checked="{{nightMode}}" bindchange="toggleNightMode" />
+      </view>
+      
+      <view class="setting-item">
+        <text class="item-label">清除缓存</text>
+        <view class="item-right">
+          <text class="item-value">{{cacheSize}}</text>
+          <button class="clear-btn" bindtap="clearCache">清除</button>
+        </view>
+      </view>
+      
+      <view class="setting-item" bindtap="checkUpdate">
+        <text class="item-label">检查更新</text>
+        <view class="item-right">
+          <text class="item-value">当前版本 {{appVersion}}</text>
+          <image class="arrow" src="/images/arrow-right.png"></image>
+        </view>
+      </view>
+      
+      <view class="setting-item" bindtap="privacySetting">
+        <text class="item-label">隐私设置</text>
+        <image class="arrow" src="/images/arrow-right.png"></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section" wx:if="{{isLogin}}">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+  
+  <!-- 修改密码弹窗 -->
+  <view class="modal-container" wx:if="{{showPasswordModal}}">
+    <view class="modal-mask" bindtap="closeModal"></view>
+    <view class="modal-content password-modal">
+      <view class="modal-header">
+        <text class="modal-title">修改密码</text>
+        <text class="modal-close" bindtap="closeModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label">原密码</text>
+          <input 
+            class="form-input" 
+            type="password" 
+            placeholder="请输入原密码" 
+            value="{{oldPassword}}"
+            bindinput="onInputChange" 
+            data-field="oldPassword"
+          />
+        </view>
+        <view class="form-item">
+          <text class="form-label">新密码</text>
+          <input 
+            class="form-input" 
+            type="password" 
+            placeholder="请输入新密码（6-20位）" 
+            value="{{newPassword}}"
+            bindinput="onInputChange" 
+            data-field="newPassword"
+          />
+        </view>
+        <view class="form-item">
+          <text class="form-label">确认密码</text>
+          <input 
+            class="form-input" 
+            type="password" 
+            placeholder="请再次输入新密码" 
+            value="{{confirmPassword}}"
+            bindinput="onInputChange" 
+            data-field="confirmPassword"
+          />
+        </view>
+        <button class="modal-btn primary" bindtap="savePassword">确认修改</button>
+        <button class="modal-btn secondary" bindtap="closeModal">取消</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 实名认证弹窗 -->
+  <view class="modal-container" wx:if="{{showRealNameModal}}">
+    <view class="modal-mask" bindtap="closeModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">实名认证</text>
+        <text class="modal-close" bindtap="closeModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label">真实姓名</text>
+          <input 
+            class="form-input" 
+            placeholder="请输入真实姓名" 
+            value="{{realName}}"
+            bindinput="onInputChange" 
+            data-field="realName"
+          />
+        </view>
+        <view class="form-item">
+          <text class="form-label">身份证号</text>
+          <input 
+            class="form-input" 
+            placeholder="请输入身份证号码" 
+            value="{{idCard}}"
+            bindinput="onInputChange" 
+            data-field="idCard"
+          />
+        </view>
+        <text class="form-tip">根据国家规定，需要进行实名认证才能使用完整功能</text>
+        <button class="modal-btn primary" bindtap="submitRealNameAuth">提交认证</button>
+        <button class="modal-btn secondary" bindtap="closeModal">取消</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 修改手机号弹窗 -->
+  <view class="modal-container" wx:if="{{showPhoneModal}}">
+    <view class="modal-mask" bindtap="closeModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">修改手机号</text>
+        <text class="modal-close" bindtap="closeModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label">新手机号</text>
+          <input 
+            class="form-input" 
+            type="number" 
+            placeholder="请输入新手机号" 
+            value="{{newPhone}}"
+            bindinput="onInputChange" 
+            data-field="newPhone"
+          />
+        </view>
+        <view class="form-item">
+          <text class="form-label">验证码</text>
+          <input 
+            class="form-input" 
+            type="number" 
+            placeholder="请输入验证码" 
+            value="{{smsCode}}"
+            bindinput="onInputChange" 
+            data-field="smsCode"
+          />
+          <button class="send-code-btn" bindtap="sendSmsCode">发送验证码</button>
+        </view>
+        <button class="modal-btn primary" bindtap="submitPhoneChange">确认修改</button>
+        <button class="modal-btn secondary" bindtap="closeModal">取消</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 修改信息弹窗 -->
+  <view class="modal-container" wx:if="{{showInfoModal}}">
+    <view class="modal-mask" bindtap="closeModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">{{editType === 'nickname' ? '修改昵称' : '修改个性签名'}}</text>
+        <text class="modal-close" bindtap="closeModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <textarea 
+            class="form-textarea" 
+            placeholder="{{editType === 'nickname' ? '请输入昵称（2-10个字符）' : '请输入个性签名（最多30字）'}}" 
+            value="{{editValue}}"
+            bindinput="onInputChange" 
+            data-field="editValue"
+            maxlength="{{editType === 'nickname' ? 10 : 30}}"
+            auto-height
+          />
+        </view>
+        <view class="char-count">{{editValue.length}}/{{editType === 'nickname' ? 10 : 30}}</view>
+        <button class="modal-btn primary" bindtap="saveInfoChange">保存</button>
+        <button class="modal-btn secondary" bindtap="closeModal">取消</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 性别选择弹窗 -->
+  <view class="modal-container" wx:if="{{showGenderModal}}">
+    <view class="modal-mask" bindtap="closeModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">选择性别</text>
+        <text class="modal-close" bindtap="closeModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="gender-options">
+          <view 
+            class="gender-option {{gender === 0 ? 'active' : ''}}" 
+            bindtap="selectGender" 
+            data-gender="0"
+          >
+            <text>未设置</text>
+          </view>
+          <view 
+            class="gender-option {{gender === 1 ? 'active' : ''}}" 
+            bindtap="selectGender" 
+            data-gender="1"
+          >
+            <text>男</text>
+          </view>
+          <view 
+            class="gender-option {{gender === 2 ? 'active' : ''}}" 
+            bindtap="selectGender" 
+            data-gender="2"
+          >
+            <text>女</text>
+          </view>
+        </view>
+        <button class="modal-btn primary" bindtap="saveGender">保存</button>
+        <button class="modal-btn secondary" bindtap="closeModal">取消</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 账号安全中心弹窗 -->
+  <view class="modal-container" wx:if="{{showSecurityModal}}">
+    <view class="modal-mask" bindtap="closeModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">账号安全中心</text>
+        <text class="modal-close" bindtap="closeModal">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="security-level-display">
+          <text class="level-title">安全等级</text>
+          <text class="level-value {{securityLevel}}">{{securityLevel === 'high' ? '高' : securityLevel === 'medium' ? '中' : '低'}}</text>
+          <view class="level-bar">
+            <view class="level-progress {{securityLevel}}" style="width: {{securityLevel === 'high' ? '100%' : securityLevel === 'medium' ? '66%' : '33%'}}"></view>
+          </view>
+        </view>
+        
+        <view class="security-items">
+          <view class="security-item {{passwordSet ? 'completed' : ''}}">
+            <view class="security-icon">🔒</view>
+            <view class="security-info">
+              <text class="security-title">登录密码</text>
+              <text class="security-desc">{{passwordSet ? '已设置' : '未设置'}}</text>
+            </view>
+            <button class="security-action" bindtap="changePassword">修改</button>
+          </view>
+          
+          <view class="security-item {{realNameStatus === 'verified' ? 'completed' : ''}}">
+            <view class="security-icon">🆔</view>
+            <view class="security-info">
+              <text class="security-title">实名认证</text>
+              <text class="security-desc">{{realNameStatus === 'verified' ? '已认证' : '未认证'}}</text>
+            </view>
+            <button class="security-action" bindtap="realNameAuth">认证</button>
+          </view>
+          
+          <view class="security-item {{phoneBound ? 'completed' : ''}}">
+            <view class="security-icon">📱</view>
+            <view class="security-info">
+              <text class="security-title">手机绑定</text>
+              <text class="security-desc">{{phoneBound ? '已绑定' : '未绑定'}}</text>
+            </view>
+            <button class="security-action" bindtap="changePhone">绑定</button>
+          </view>
+          
+          <view class="security-item">
+            <view class="security-icon">👁️</view>
+            <view class="security-info">
+              <text class="security-title">登录设备管理</text>
+              <text class="security-desc">查看和管理登录设备</text>
+            </view>
+            <button class="security-action" bindtap="viewLoginDevices">查看</button>
+          </view>
+        </view>
+        
+        <button class="modal-btn primary" bindtap="closeModal">知道了</button>
+      </view>
+    </view>
+  </view>
+</view>

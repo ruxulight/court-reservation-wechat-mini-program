@@ -1,0 +1,781 @@
+.assets-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* 资产概览 */
+.assets-overview {
+  display: flex;
+  padding: 30rpx;
+  background: linear-gradient(135deg, #1a9df8 0%, #0d7fe6 100%);
+}
+
+.asset-card {
+  flex: 1;
+  background-color: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-right: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.asset-card:last-child {
+  margin-right: 0;
+}
+
+.asset-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.asset-icon.points {
+  background-color: #fff2e8;
+}
+
+.asset-icon.coupons {
+  background-color: #e8f4ff;
+}
+
+.asset-icon image {
+  width: 50rpx;
+  height: 50rpx;
+}
+
+.asset-info {
+  flex: 1;
+}
+
+.asset-value {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 5rpx;
+}
+
+.asset-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.asset-action {
+  font-size: 24rpx;
+  color: #1a9df8;
+  background: none;
+  border: 2rpx solid #1a9df8;
+  border-radius: 30rpx;
+  padding: 8rpx 20rpx;
+  min-width: 0;
+  height: auto;
+  line-height: normal;
+}
+
+/* 资产选项卡 */
+.asset-tabs {
+  display: flex;
+  background-color: white;
+  padding: 0 30rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.asset-tab {
+  flex: 1;
+  text-align: center;
+  padding: 25rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+}
+
+.asset-tab.active {
+  color: #1a9df8;
+  font-weight: bold;
+}
+
+.asset-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background-color: #1a9df8;
+  border-radius: 2rpx;
+}
+
+/* 资产内容区 */
+.asset-content {
+  padding: 30rpx;
+}
+
+/* 积分规则 */
+.points-rules {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.rule-item {
+  margin-bottom: 30rpx;
+}
+
+.rule-item:last-child {
+  margin-bottom: 0;
+}
+
+.rule-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.rule-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 8rpx;
+}
+
+/* 积分记录 */
+.points-records {
+  background-color: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.record-header {
+  padding: 25rpx 30rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.record-list {
+  max-height: 600rpx;
+  overflow-y: auto;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-info {
+  flex: 1;
+}
+
+.record-title {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.record-time {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.record-points {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.record-points.add {
+  color: #00aa00;
+}
+
+.record-points.subtract {
+  color: #ff6600;
+}
+
+/* 优惠券选项卡 */
+.coupon-tabs {
+  display: flex;
+  background-color: white;
+  border-radius: 16rpx 16rpx 0 0;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.coupon-tab {
+  flex: 1;
+  text-align: center;
+  padding: 25rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  background-color: #f9f9f9;
+}
+
+.coupon-tab.active {
+  background-color: white;
+  color: #1a9df8;
+  font-weight: bold;
+  border-bottom: 4rpx solid #1a9df8;
+}
+
+/* 优惠券列表 */
+.coupon-list {
+  min-height: 400rpx;
+}
+
+.empty-coupon {
+  text-align: center;
+  padding: 100rpx 0;
+  background-color: white;
+  border-radius: 16rpx;
+}
+
+.empty-coupon image {
+  width: 150rpx;
+  height: 150rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.5;
+}
+
+.empty-coupon text {
+  display: block;
+  font-size: 30rpx;
+  color: #999;
+}
+
+.coupon-item {
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.coupon-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 80%;
+  background: linear-gradient(to bottom, #1a9df8, #0d7fe6);
+  border-radius: 0 8rpx 8rpx 0;
+}
+
+.coupon-left {
+  width: 180rpx;
+  text-align: center;
+  padding-right: 30rpx;
+  border-right: 2rpx dashed #f0f0f0;
+}
+
+.coupon-value {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #ff6600;
+  margin-bottom: 10rpx;
+}
+
+.coupon-type {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.coupon-right {
+  flex: 1;
+  padding-left: 30rpx;
+}
+
+.coupon-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.coupon-condition, .coupon-time {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 5rpx;
+}
+
+.coupon-use {
+  background-color: #1a9df8;
+  color: white;
+  font-size: 24rpx;
+  border-radius: 30rpx;
+  padding: 8rpx 25rpx;
+  min-width: 0;
+  height: auto;
+  line-height: normal;
+}
+
+.coupon-status {
+  font-size: 24rpx;
+  color: #999;
+  padding: 8rpx 25rpx;
+  border-radius: 30rpx;
+  background-color: #f5f5f5;
+}
+
+/* 收藏列表 */
+.favorite-list {
+  background-color: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.empty-favorite {
+  text-align: center;
+  padding: 100rpx 0;
+}
+
+.empty-favorite image {
+  width: 150rpx;
+  height: 150rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.5;
+}
+
+.empty-favorite text {
+  display: block;
+  font-size: 30rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.empty-tip {
+  font-size: 24rpx;
+  color: #ccc;
+  margin-bottom: 30rpx;
+}
+
+.empty-btn {
+  background-color: #1a9df8;
+  color: white;
+  width: 200rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}
+
+.favorite-item {
+  display: flex;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.favorite-item:last-child {
+  border-bottom: none;
+}
+
+.favorite-image {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 12rpx;
+  margin-right: 30rpx;
+}
+
+.favorite-info {
+  flex: 1;
+}
+
+.favorite-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.favorite-type, .favorite-price, .favorite-distance {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.favorite-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.favorite-book {
+  background-color: #1a9df8;
+  color: white;
+  font-size: 24rpx;
+  border-radius: 30rpx;
+  padding: 8rpx 25rpx;
+  min-width: 0;
+  height: auto;
+  line-height: normal;
+}
+
+.favorite-icon {
+  width: 50rpx;
+  height: 50rpx;
+}
+
+/* 活动列表 */
+.activity-list {
+  background-color: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.empty-activity {
+  text-align: center;
+  padding: 100rpx 0;
+}
+
+.empty-activity image {
+  width: 150rpx;
+  height: 150rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.5;
+}
+
+.empty-activity text {
+  display: block;
+  font-size: 30rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.activity-item {
+  display: flex;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-image {
+  width: 200rpx;
+  height: 150rpx;
+  border-radius: 12rpx;
+  margin-right: 30rpx;
+}
+
+.activity-info {
+  flex: 1;
+}
+
+.activity-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.activity-time {
+  display: block;
+  font-size: 24rpx;
+  color: #1a9df8;
+  margin-bottom: 10rpx;
+}
+
+.activity-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.4;
+}
+
+.activity-btn {
+  align-self: flex-start;
+  background-color: #1a9df8;
+  color: white;
+  font-size: 24rpx;
+  border-radius: 30rpx;
+  padding: 8rpx 25rpx;
+  min-width: 0;
+  height: auto;
+  line-height: normal;
+}
+
+.activity-btn.ongoing {
+  background-color: #1a9df8;
+}
+
+.activity-btn.ended {
+  background-color: #ccc;
+}
+/* 新增样式 */
+
+/* 规则展开收起 */
+.rule-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.rule-toggle {
+  font-size: 24rpx;
+  color: #1a9df8;
+}
+
+.rule-content {
+  padding: 20rpx 0;
+}
+
+.rule-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 10rpx;
+  padding-left: 20rpx;
+  position: relative;
+}
+
+.rule-desc::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #1a9df8;
+}
+
+/* 积分兑换 */
+.points-exchange {
+  background-color: white;
+  border-radius: 16rpx;
+  margin-top: 30rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.exchange-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 25rpx;
+}
+
+.exchange-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.exchange-item {
+  width: 48%;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.exchange-image {
+  width: 100rpx;
+  height: 100rpx;
+  margin-bottom: 15rpx;
+}
+
+.exchange-info {
+  text-align: center;
+  margin-bottom: 15rpx;
+}
+
+.exchange-name {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.exchange-points {
+  font-size: 24rpx;
+  color: #ff6600;
+  font-weight: bold;
+}
+
+.exchange-btn {
+  background-color: #1a9df8;
+  color: white;
+  font-size: 24rpx;
+  border-radius: 30rpx;
+  padding: 8rpx 25rpx;
+  min-width: 0;
+  height: auto;
+  line-height: normal;
+}
+
+/* 优惠券详情弹窗 */
+.coupon-detail-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+}
+
+.modal-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border-radius: 30rpx 30rpx 0 0;
+  padding: 40rpx;
+  box-sizing: border-box;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  width: 50rpx;
+  height: 50rpx;
+  text-align: center;
+  line-height: 50rpx;
+}
+
+.detail-coupon {
+  display: flex;
+  background: linear-gradient(135deg, #ff9966, #ff5e62);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  color: white;
+  margin-bottom: 30rpx;
+}
+
+.detail-left {
+  width: 180rpx;
+  text-align: center;
+  padding-right: 30rpx;
+  border-right: 2rpx dashed rgba(255, 255, 255, 0.3);
+}
+
+.detail-value {
+  display: block;
+  font-size: 60rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.detail-type {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.detail-right {
+  flex: 1;
+  padding-left: 30rpx;
+}
+
+.detail-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 15rpx;
+}
+
+.detail-condition, .detail-time, .detail-desc {
+  display: block;
+  font-size: 26rpx;
+  opacity: 0.9;
+  margin-bottom: 10rpx;
+}
+
+.detail-use-btn {
+  background: linear-gradient(135deg, #ff9966, #ff5e62);
+  color: white;
+  border-radius: 50rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  height: 90rpx;
+  line-height: 90rpx;
+  width: 100%;
+}
+
+/* 优惠券点击效果 */
+.coupon-item {
+  transition: all 0.2s ease;
+}
+
+.coupon-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 收藏点击效果 */
+.favorite-item:active {
+  background-color: #f9f9f9;
+}
+
+/* 活动点击效果 */
+.activity-item:active {
+  background-color: #f9f9f9;
+}
